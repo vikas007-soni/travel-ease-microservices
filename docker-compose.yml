@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8083:8083"
+    depends_on:
+      - eureka-server
+
+  user-service:
+    build: ./user-service
+    depends_on:
+      - eureka-server
+
+  booking-service:
+    build: ./booking-service
+    depends_on:
+      - eureka-server
+
+  recommendation-service:
+    build: ./recommendation-service
+    depends_on:
+      - eureka-server
